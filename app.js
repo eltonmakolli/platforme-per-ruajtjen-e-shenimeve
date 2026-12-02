@@ -42,7 +42,8 @@ const starterNotes = [
 
 const yearOptions = Array.from({ length: 6 }, (_, index) => index + 1);
 const savedKey = "fletore-saved";
-let notes = [...starterNotes];
+const notesKey = "fletore-local-notes";
+let notes = [...starterNotes, ...JSON.parse(localStorage.getItem(notesKey) || "[]")];
 let savedNotes = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]"));
 let toastTimeout;
 
@@ -128,20 +129,6 @@ function render() {
   renderNotes();
 }
 
-async function loadSharedNotes() {
-  try {
-    const response = await fetch("/api/notes");
-    if (!response.ok) throw new Error(`Serveri u përgjigj me kodin ${response.status}`);
-    const sharedNotes = await response.json();
-    if (!Array.isArray(sharedNotes)) throw new Error("Përgjigjja e serverit nuk është listë materialesh");
-    notes = [...sharedNotes, ...starterNotes];
-    render();
-  } catch (error) {
-    console.error("Materialet e përbashkëta nuk u ngarkuan:", error);
-    showToast("Materialet e përbashkëta nuk u ngarkuan. Kontrollo lidhjen me serverin.");
-  }
-}
-
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -203,33 +190,23 @@ document.querySelector("#share-form").addEventListener("submit", async (event) =
   submitButton.disabled = true;
   const formData = new FormData(form);
   const note = {
+    id: crypto.randomUUID(),
     title: formData.get("title").trim(),
     subject: formData.get("subject").trim(),
     field: formData.get("field"),
     year: Number(formData.get("year")),
     type: formData.get("type"),
     description: formData.get("description").trim(),
+    author: "Student",
   };
-  try {
-    const response = await fetch("/api/notes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(note),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || `Serveri u përgjigj me kodin ${response.status}`);
-    notes.unshift(result);
-    form.reset();
-    shareModal.close();
-    resetFilters();
-    document.querySelector("#materialet").scrollIntoView({ behavior: "smooth" });
-    showToast("Materiali yt u publikua. Faleminderit që ndave!");
-  } catch (error) {
-    console.error("Publikimi i materialit dështoi:", error);
-    showToast("Materiali nuk u publikua. Kontrollo lidhjen me serverin dhe provo përsëri.");
-  } finally {
-    submitButton.disabled = false;
-  }
+  notes.unshift(note);
+  localStorage.setItem(notesKey, JSON.stringify(notes.filter((item) => !item.id.startsWith("seed-"))));
+  form.reset();
+  shareModal.close();
+  resetFilters();
+  document.querySelector("#materialet").scrollIntoView({ behavior: "smooth" });
+  showToast("Materiali u ruajt vetëm në këtë shfletues.");
+  submitButton.disabled = false;
 });
 
 document.querySelectorAll("dialog").forEach((dialog) => {
@@ -247,4 +224,3 @@ document.addEventListener("keydown", (event) => {
 
 setupSelects();
 render();
-loadSharedNotes();
