@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <meta
+      name="description"
+      content="Shënime, përmbledhje dhe shpjegime të qarta nga studentët, për studentët."
+    />
+    <title>Fletore — Mësojmë më mirë së bashku</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Fletore, faqja kryesore">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M8 5.5h11.5A4.5 4.5 0 0 1 24 10v16H12.5A4.5 4.5 0 0 0 8 30V5.5Z" fill="currentColor" opacity=".22" />
+            <path d="M8 5.5h11.5A4.5 4.5 0 0 1 24 10v16H12.5A4.5 4.5 0 0 0 8 30V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M8 5.5v20A4.5 4.5 0 0 1 12.5 21H24M13 11h6M13 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>fletore<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigimi kryesor">
+        <a class="nav-link active" href="#materialet">Materialet</a>
+        <a class="nav-link" href="#fushat">Fushat e studimit</a>
+      </nav>
+      <button class="button button-dark header-share" data-open-share>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+        Ndaj shënime
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> HAPËSIRA JOTE E TË NXËNIT</div>
+          <h1>Mësojmë më mirë<br />kur <span>ndajmë.</span></h1>
+          <p>Shënime të mira. Shpjegime të thjeshta. Një komunitet studentësh që ndihmon njëri-tjetrin.</p>
+          <a class="button button-dark hero-cta" href="#materialet">
+            Zbulo materialet
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+          </a>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar-one">A</span><span class="avatar avatar-two">L</span><span class="avatar avatar-three">E</span><span class="avatar avatar-four">+</span>
+            </div>
+            <span>Njohuri që rriten kur ndahen</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrim fletoreje dhe shënimesh">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-one">✳</div>
+          <div class="art-spark spark-two">✳</div>
+          <div class="note-sheet sheet-back"><span></span><span></span><span></span><span></span></div>
+          <div class="note-sheet sheet-front">
+            <div class="sheet-top"><span class="sheet-icon">f.</span><span class="sheet-date">SHËNIME · JAVA 04</span></div>
+            <div class="sheet-title">Algoritmet<br />e kërkimit</div>
+            <div class="sheet-line line-long"></div><div class="sheet-line line-short"></div>
+            <div class="sheet-highlight"><span class="highlight-check">✓</span> Gjejmë zgjidhjen hap pas hapi.</div>
+            <div class="sheet-line line-mid"></div><div class="sheet-line line-short"></div>
+            <div class="sheet-footer"><span></span><span>SHKRUAR SË BASHKU</span></div>
+          </div>
+          <div class="art-sticker"><span>✦</span><small>NDARJE<br />= RRITJE</small></div>
+          <div class="art-caption"><span class="caption-dot"></span> Njohuria bëhet më e lehtë kur ndahet.</div>
+        </div>
+      </section>
+
+      <section class="field-section" id="fushat">
+        <div class="section-heading">
+          <div><div class="eyebrow">GJEJ KOMUNITETIN TËND</div><h2>Fusha të ndryshme,<br class="mobile-break" /> një vend për të mësuar.</h2></div>
+          <span class="section-side-note">Katër fusha studimi<br />për çdo vit akademik.</span>
+        </div>
+        <div class="field-grid" id="field-grid"></div>
+      </section>
+
+      <section class="materials-section" id="materialet">
+        <div class="materials-heading">
+          <div><div class="eyebrow">NGA STUDENTËT, PËR STUDENTËT</div><h2>Njohuri që ia vlen të ndahen<span class="brand-period">.</span></h2></div>
+          <button class="button button-outline desktop-share" data-open-share>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg> Ndaj shënime
+          </button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" /><path d="m13 13 4 4" /></svg>
+            <input id="search-input" type="search" placeholder="Kërko një lëndë, temë ose shënim..." />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="filter-group">
+            <label class="select-wrap"><span class="sr-only">Filtro sipas fushës</span><select id="field-filter"><option value="">Të gjitha fushat</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></label>
+            <label class="select-wrap"><span class="sr-only">Filtro sipas vitit</span><select id="year-filter"><option value="">Të gjitha vitet</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></label>
+          </div>
+        </div>
+        <div class="results-meta"><span id="results-count"></span><button class="clear-filters" id="clear-filters" hidden>Pastro filtrat</button></div>
+        <div class="notes-grid" id="notes-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon">⌕</span><h3>Nuk gjetëm materiale</h3><p>Provo një kërkim tjetër ose pastro filtrat.</p>
+          <button class="button button-outline" id="empty-clear">Pastro filtrat</button>
+        </div>
+      </section>
+
+      <section class="share-banner">
+        <div class="banner-star">✳</div>
+        <div><div class="eyebrow">KE DIÇKA TË DOBISHME?</div><h2>Shënimi yt mund t’i lehtësojë<br />ditën dikujt tjetër.</h2></div>
+        <button class="button button-light" data-open-share>Ndaj një material <span>↗</span></button>
+        <div class="banner-decoration" aria-hidden="true"></div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M8 5.5h11.5A4.5 4.5 0 0 1 24 10v16H12.5A4.5 4.5 0 0 0 8 30V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /><path d="M8 5.5v20A4.5 4.5 0 0 1 12.5 21H24M13 11h6M13 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></span><span>fletore<span class="brand-period">.</span></span></a><span>Ndaj atë që di. Mëso atë që të duhet.</span><span>© 2025 Fletore</span></footer>
+
+    <dialog class="modal" id="share-modal" aria-labelledby="share-title">
+      <div class="modal-head"><div><div class="eyebrow">KONTRIBUO NË KOMUNITET</div><h2 id="share-title">Ndaj shënimet e tua</h2></div><button class="icon-button" data-close-modal aria-label="Mbyll">×</button></div>
+      <p class="modal-intro">Shpjegoje thjesht. Dikush do ta vlerësojë shumë.</p>
+      <form id="share-form">
+        <label>Titulli<input name="title" maxlength="90" placeholder="p.sh. Rekursionet, shpjeguar thjesht" required /></label>
+        <label>Lënda<input name="subject" maxlength="60" placeholder="p.sh. Algoritme dhe struktura të të dhënave" required /></label>
+        <div class="form-row">
+          <label>Fusha e studimit<select name="field" required></select></label>
+          <label>Viti<select name="year" required></select></label>
+        </div>
+        <label>Lloji i materialit<select name="type"><option>Shpjegim i thjeshtë</option><option>Përmbledhje</option><option>Ushtrime</option></select></label>
+        <label>Shënimet<textarea name="description" rows="5" maxlength="600" placeholder="Shkruaj shpjegimin ose përmbledhjen tënde..." required></textarea></label>
+        <div class="modal-actions"><button type="button" class="button button-text" data-close-modal>Anulo</button><button type="submit" class="button button-dark">Publiko materialin <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal detail-modal" id="detail-modal" aria-labelledby="detail-title">
+      <div class="modal-head"><div class="eyebrow">MATERIAL NGA KOMUNITETI</div><button class="icon-button" data-close-modal aria-label="Mbyll">×</button></div>
+      <div id="detail-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
